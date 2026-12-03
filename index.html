@@ -596,6 +596,16 @@ section{padding:88px 0}
 .cases-sec .quotes{margin-top:72px}
 .case.nda{border-bottom:3px solid var(--lime);padding-bottom:32px}
 .nda-n{grid-template-columns:repeat(2,max-content);gap:20px 48px}
+
+/* Dec 3: CTA note, Edimo reference */
+.hero .cta-note{margin-top:14px;max-width:520px;color:var(--soft);font-size:.95rem;line-height:1.45}
+.case-q{margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18)}
+.case-q blockquote{margin:0;color:var(--white);font-size:1rem;line-height:1.5}
+.case-q blockquote::before{content:"\201C";color:var(--lime);font-weight:600;margin-right:2px}
+.case-q blockquote::after{content:"\201D";color:var(--lime);font-weight:600}
+.case-q figcaption{margin-top:10px}
+.case-q figcaption b{display:block;color:var(--lime);font-size:.95rem;font-weight:600}
+.case-q figcaption span{color:var(--soft);font-size:.85rem}
 </style>
 </head>
 <body>
@@ -626,7 +636,6 @@ section{padding:88px 0}
         <h1>Own the system,<br>that opens new<br><span class="g">markets.</span></h1>
         <div class="sub">
           <p><b>We build &amp; operate B2B acquisition.</b></p>
-          <p><b>We reach your entire target market.</b></p>
           <p><b>Your own engine, separate from your existing systems.</b></p>
           <p>You approve. We handle the other 95%.</p>
         </div>
@@ -635,6 +644,7 @@ section{padding:88px 0}
           <a class="btn ghost" href="mailto:hallo@b2b-acquisition-engine.com?subject=B2B%20Acquisition%20Engine%20-%2030-minute%20call">E-mail</a>
           <a class="btn ghost" href="tel:+421911719998">Call</a>
         </div>
+        <p class="cta-note">Get a free estimate of how many companies fit your target profile in your market.</p>
       </div>
       <figure class="engine eh" role="img" aria-label="Diagram of the engine: the mapped market feeds three satellite brands, which run email, LinkedIn, WhatsApp and Messenger sequences that turn into qualified meetings. Your own brand stays untouched.">
         <svg viewBox="0 0 560 470" id="engH">
@@ -733,7 +743,7 @@ section{padding:88px 0}
       <button role="tab" id="t-change" aria-controls="p-change" aria-selected="false" tabindex="-1"><b>02</b>What changes</button>
       <button role="tab" id="t-how" aria-controls="p-how" aria-selected="false" tabindex="-1"><b>03</b>How it works</button>
       <button role="tab" id="t-part" aria-controls="p-part" aria-selected="false" tabindex="-1"><b>04</b>Your part</button>
-      <button role="tab" id="t-speed" aria-controls="p-speed" aria-selected="false" tabindex="-1"><b>05</b>How fast</button>
+      <button role="tab" id="t-speed" aria-controls="p-speed" aria-selected="false" tabindex="-1"><b>05</b>Launch</button>
     </div>
 
     <div class="panel" role="tabpanel" id="p-reach" aria-labelledby="t-reach">
@@ -804,7 +814,7 @@ section{padding:88px 0}
     </div>
 
     <div class="panel" role="tabpanel" id="p-part" aria-labelledby="t-part" hidden>
-      <h3 class="sub-h">95% is on us. <br>Four hours a month is on you.</h3>
+      <h3 class="sub-h">You approve. <br>We handle the other 95%.</h3>
       <p class="lead">We run the engine. You approve direction and close the deals it brings.</p>
       <div class="split-bar" role="img" aria-label="We handle 95%, your side is at most 5%"><div class="we"><span>We handle <span class="count" data-to="95">0</span>%</span></div><div class="you"></div></div>
       <div class="split-legend"><span>We handle <b>95%</b></span><span>Your side <b>Max 5%</b></span></div>
@@ -819,8 +829,8 @@ section{padding:88px 0}
         </ul>
         <div class="yours">
           <span class="k">Your side</span>
-          <div class="hrs">max 4 hrs</div>
-          <div class="mo">a month, across four calls</div>
+          <div class="hrs">max 5%</div>
+          <div class="mo">of the work</div>
           <p>You approve the plan.<br>You show up to meetings.<br>You close the deal.</p>
         </div>
       </div>
@@ -828,11 +838,11 @@ section{padding:88px 0}
     </div>
 
     <div class="panel" role="tabpanel" id="p-speed" aria-labelledby="t-speed" hidden>
-      <h3 class="sub-h">Database within 72 hours. <br>Campaign live within 3-5 weeks.</h3>
+      <h3 class="sub-h">Database within 72 hours. <br>2-4 weeks to campaign launch.</h3>
       <div class="rail" style="--n:4">
         <div><span class="dot">1</span><span class="when">72 hours</span><b>Analysis and prep</b><span class="d">Market selected. Company database ready.</span></div>
         <div><span class="dot">2</span><span class="when">10 days</span><b>Tech and contacts</b><span class="d">Domains set up. Contacts still being added.</span></div>
-        <div><span class="dot">3</span><span class="when">3-5 weeks</span><b>Ramp-up and launch</b><span class="d">Messages go out. Nothing is rushed.</span></div>
+        <div><span class="dot">3</span><span class="when">2-4 weeks</span><b>Ramp-up and launch</b><span class="d">Messages go out. Nothing is rushed.</span></div>
         <div><span class="dot">4</span><span class="when">Ongoing</span><b>Running and scaling</b><span class="d">Numbers booked. Reported every month.</span></div>
       </div>
       <p class="pull" style="max-width:none">You're not experimenting. You're repeating what already worked.</p>
@@ -865,6 +875,7 @@ section{padding:88px 0}
             <li><b>7</b><span>Markets</span></li>
           </ul>
           <p class="y2"><b>Year two, same engine:</b> 3x more profit, +200% POAS, +120% leads. <span>Built once. Still compounding.</span></p>
+          <figure class="case-q"><blockquote>Milan's data based strategy and execution led to strong growth trajectory. He analysed our business of 2023 and proposed new strategy which he executed and delivered consistent results during 2024 and 2025.</blockquote><figcaption><b>Filip Kraj&#269;</b><span>Purchase and Logistic Director, Ecoprodukt &amp; Edimo</span></figcaption></figure>
         </div>
       </article>
       <article class="case nda">
@@ -888,7 +899,7 @@ section{padding:88px 0}
     <div class="terms-head">
       <div>
         <span class="eyebrow">What's at risk</span>
-        <h2 class="sec-h">You can't lose.<br>What we build stays yours.</h2>
+        <h2 class="sec-h">What we put in writing.<br>What we build stays yours.</h2>
       </div>
       <p class="quote">When something isn't working, I'll tell you before you ask.</p>
     </div>
@@ -989,14 +1000,14 @@ section{padding:88px 0}
     <details>
       <summary><span class="k">The numbers</span><span class="t">Cheaper than the salesperson you're about to hire.</span></summary>
       <div class="dbody" id="numbers">
-        <div class="tl" role="img" aria-label="Timeline: a new salesperson needs three months to get up to speed, the system is live in 3-5 weeks">
+        <div class="tl" role="img" aria-label="Timeline: a new salesperson needs three months to get up to speed, the system takes 2-4 weeks to campaign launch">
           <div class="axis"><span></span><div class="ticks"><span>Month 1</span><span>Month 2</span><span>Month 3</span></div></div>
           <div class="track"><b>Hire a salesperson</b><div class="bars"><div class="ramp">Three months before they're up to speed</div></div></div>
-          <div class="track"><b>This system</b><div class="bars"><div class="build">Build</div><div class="live">Live in 3-5 weeks</div></div></div>
+          <div class="track"><b>This system</b><div class="bars"><div class="build">Build</div><div class="live">2-4 weeks to campaign launch</div></div></div>
         </div>
         <div class="cmp">
           <div><h3>Hire a salesperson</h3><p class="big3">&#8364;45,000 to &#8364;70,000</p><p class="sub3">a year, fully loaded</p><p>Three months before they're up to speed. Tools and data on top. And when they leave, the contacts leave with them.</p></div>
-          <div class="sys"><h3>This system</h3><p class="big3">Live in 3-5 weeks</p><p class="sub3">then run for you every month</p><p>The entire system, plus 20 years of experience running it. 30-day notice. Success-based fee by agreement. Domains, data and campaigns stay yours.</p></div>
+          <div class="sys"><h3>This system</h3><p class="big3">2-4 weeks to campaign launch</p><p class="sub3">then run for you every month</p><p>The entire system, plus 20 years of experience running it. 30-day notice. Success-based fee by agreement. Domains, data and campaigns stay yours.</p></div>
         </div>
       </div>
     </details>
@@ -1021,7 +1032,7 @@ section{padding:88px 0}
         </div>
         <div class="stack-head">
           <h3>5 layers of infrastructure. You don't have to build any of it.</h3>
-          <p>A robust system of 20+ tools. Months to build. For you: three weeks to launch.</p>
+          <p>A robust system of 20+ tools. Months to build. For you: 2-4 weeks to campaign launch.</p>
         </div>
         <div class="stack">
           <div class="layer" style="--a:.35"><span class="n">01</span><b>Domains &amp; DNS</b><div class="tools"><span>Cloudflare</span><span>Porkbun</span><span>Mailpool</span></div></div>
@@ -1234,7 +1245,7 @@ section{padding:88px 0}
 
 
   /* ---- calendar link: paste the booking URL here; while empty, the button opens a pre-filled e-mail ---- */
-  var CALENDAR_URL='';
+  var CALENDAR_URL='https://calendly.com/hallo-milanobetko/30min';
   if(CALENDAR_URL){document.querySelectorAll('[data-cal]').forEach(function(a){a.href=CALENDAR_URL;a.target='_blank';a.rel='noopener';});}
 
   /* ---- tabs ---- */
