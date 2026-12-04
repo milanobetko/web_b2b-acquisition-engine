@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>B2B Acquisition</title>
+<meta name="description" content="Open your next B2B market in 5 weeks without an office, a hire or a local distributor. Qualified meetings across CEE, DACH and the EU.">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: same visual system as b2b-acquisition-engine.com (near-black, lime, Jost, square corners, chapter numbers). Deliberately dark only, like the main site. */
+:root{
+  --bg:#0A0A0B; --bg2:#0E0E10; --card:#111113;
+  --line:rgba(255,255,255,.14); --line2:rgba(255,255,255,.26);
+  --lime:#C9E265; --lime-h:#DBEC9B; --ink:#0A0A0B;
+  --white:#FFFFFF; --text:#E6E6E6; --soft:#CFCFCF; --mute:#9A9A9A;
+  --f:"Jost",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --max:1240px; --bar:64px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 12px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--text);font-family:var(--f);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{color:var(--white);font-weight:600;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+p{max-width:64ch}
+.wrap{max-width:calc(var(--max) + 2*clamp(20px,5vw,64px));margin:0 auto;padding-left:max(clamp(16px,5vw,64px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5vw,64px),env(safe-area-inset-right,0px))}
+.eyebrow{display:block;color:var(--lime);font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:22px}
+.g{color:var(--lime)}
+h2{font-size:clamp(2rem,4.4vw,3.4rem)}
+.lead{color:var(--text);font-size:clamp(1.05rem,1.6vw,1.25rem);margin-top:22px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--lime);color:var(--ink);font-weight:600;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:14px 26px;border:2px solid var(--lime);cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--lime-h);border-color:var(--lime-h)}
+.btn.ghost{background:transparent;color:var(--white);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--white)}
+section{padding-block:110px}
+
+/* bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(10,10,11,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);font-weight:600;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.mark i{width:12px;height:12px;background:var(--lime);display:block}
+.chapnav{display:flex;gap:4px;list-style:none}
+.chapnav a{display:block;text-decoration:none;color:var(--soft);font-size:.78rem;font-weight:500;letter-spacing:.06em;padding:8px 12px}
+.chapnav a b{color:var(--lime);font-weight:600;margin-right:6px}
+.chapnav a:hover{color:var(--white)}
+.bar .btn{min-height:40px;padding:10px 18px;font-size:.72rem}
+@media (max-width:980px){.chapnav{display:none}}
+@media (max-width:480px){.mark{font-size:.66rem;letter-spacing:.1em}.bar .btn{padding:9px 12px;font-size:.64rem;letter-spacing:.1em}}
+
+/* hero */
+.hero{padding:72px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 70% 30%,#000 30%,transparent 75%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.chip{display:inline-block;border:1px solid var(--line2);padding:10px 16px;color:var(--lime);font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.hero h1{margin-top:28px;font-size:clamp(2.5rem,5.4vw,4.6rem);letter-spacing:-.04em;line-height:1}
+.hero .sub{margin-top:28px;display:grid;gap:6px}
+.hero .sub p{font-size:clamp(1.05rem,1.6vw,1.25rem)}
+.hero .cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+
+/* annotated email */
+.mail{position:relative;min-width:0}
+.mail-card{background:var(--card);border:1px solid var(--line2)}
+.mail-head{padding:16px 20px;border-bottom:1px solid var(--line);display:grid;gap:6px;font-size:.9rem}
+.mail-head .row{display:flex;gap:12px;min-width:0}
+.mail-head .row b{width:62px;flex:none;color:var(--mute);font-weight:500;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;padding-top:.3em}
+.mail-head .row span{min-width:0;overflow-wrap:anywhere;color:var(--white)}
+.mail-body{padding:20px 20px 24px;display:grid;gap:12px;font-size:1rem}
+.mail-body .sig{color:var(--soft);font-size:.92rem}
+.n{display:inline-grid;place-items:center;width:20px;height:20px;background:var(--lime);color:var(--ink);font-size:.7rem;font-weight:700;vertical-align:2px;margin-left:6px}
+.notes{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:18px}
+.notes li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--line);font-size:.9rem;color:var(--soft);line-height:1.4}
+.notes li b{color:var(--lime);font-weight:600}
+@media (max-width:560px){.notes{grid-template-columns:1fr}}
+
+/* stats */
+.stats{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 34px;display:flex;align-items:baseline;gap:20px 44px;flex-wrap:wrap;position:relative}
+.stat{display:flex;align-items:baseline;gap:10px}
+.stat b{color:var(--lime);font-size:clamp(2.2rem,4vw,3rem);font-weight:600;line-height:1}
+.stat > span{color:var(--soft);font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.proven{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.proven .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.proven small{color:var(--soft);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.proven span{color:var(--white);font-size:.95rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+
+/* chapter divider */
+.chapter{padding:84px 0 0}
+.chapter .ch-in{display:grid;grid-template-columns:auto 1fr;gap:12px 40px;align-items:end;border-top:1px solid var(--line2);padding-top:36px}
+.chapter .num{font-size:clamp(5rem,12vw,10rem);font-weight:200;line-height:.8;letter-spacing:-.04em;color:var(--lime)}
+.chapter h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.chapter p{color:var(--soft);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-top:12px}
+@media (max-width:620px){.chapter .ch-in{grid-template-columns:1fr}.chapter .num{font-size:4.6rem}}
+.chapter + section{padding-top:56px}
+
+/* reach */
+.reach{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.steps{list-style:none;display:grid}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:22px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps b{color:var(--lime);font-size:1.6rem;font-weight:600;line-height:1}
+.steps h3{font-size:1.12rem;margin-bottom:6px}
+.steps p{font-size:1rem}
+.grids{display:grid;gap:26px}
+.grids .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--white)}
+.grids .row span:last-child{letter-spacing:0;text-transform:none;font-weight:400;color:var(--soft);font-size:.85rem;text-align:right}
+.sqg{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px}
+.sqg i{aspect-ratio:1;border:1px solid rgba(255,255,255,.22);display:block}
+.sqg i.on{background:var(--lime);border-color:var(--lime)}
+.pull{margin-top:72px;font-size:clamp(1.5rem,3vw,2.4rem);font-weight:600;line-height:1.2;color:var(--white);max-width:26ch;letter-spacing:-.02em}
+@media (max-width:980px){.reach{grid-template-columns:1fr;gap:40px}}
+@media (max-width:620px){.sqg{gap:3px}}
+
+/* split */
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
+.panel{background:var(--card);border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel .big{font-size:clamp(4rem,8vw,6rem);font-weight:200;line-height:.85;letter-spacing:-.04em;color:var(--lime)}
+.panel.you .big{color:var(--white)}
+.panel h3{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+.panel ul{list-style:none;display:grid;gap:0}
+.panel li{padding:10px 0;border-top:1px solid var(--line);font-size:1rem}
+.panel .small{color:var(--soft);font-size:.9rem}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.timeline{margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.timeline>div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--lime);padding:22px 24px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.timeline .when{color:var(--lime);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.timeline h3{font-size:1.15rem}
+.timeline p{color:var(--soft);font-size:.95rem}
+@media (max-width:860px){.timeline{grid-template-columns:1fr}}
+.callout{border-left:3px solid var(--lime);padding:4px 0 4px 18px;margin-top:40px}
+.callout b{display:block;color:var(--white);font-size:1.05rem;font-weight:600}
+.callout span{color:var(--soft);font-size:.92rem}
+
+/* cost */
+.cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.cost .panel .price{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;color:var(--white);letter-spacing:-.02em;line-height:1.05}
+.cost .panel.us{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.cost .panel.us h3,.cost .panel.us .price{color:var(--ink)}
+.cost .panel.us li{border-color:rgba(10,10,11,.2)}
+.fine{font-size:.88rem;color:var(--soft);margin-top:18px}
+@media (max-width:700px){.cost{grid-template-columns:1fr}}
+
+/* guarantees */
+.guar{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.guar li{background:var(--card);border:1px solid var(--line);padding:26px 24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.guar b{color:var(--lime);font-size:1.6rem;font-weight:600;line-height:1}
+.guar h3{font-size:1.12rem}
+.guar p{color:var(--soft);font-size:.95rem}
+@media (max-width:980px){.guar{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.guar{grid-template-columns:1fr}}
+
+/* people */
+.people{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:start}
+.who{display:flex;flex-direction:column;gap:18px;min-width:0}
+.track{border-top:1px solid var(--line)}
+.track div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.track div span:first-child{color:var(--lime);font-weight:600;font-variant-numeric:tabular-nums}
+.quotes{display:grid;gap:8px}
+blockquote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--lime);padding:22px 24px;display:grid;gap:10px}
+blockquote p{color:var(--white);font-size:1.15rem;font-weight:500;line-height:1.4}
+blockquote cite{font-style:normal;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+@media (max-width:900px){.people{grid-template-columns:1fr}}
+
+/* talk */
+.talk{border-top:3px solid var(--lime)}
+.talk .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center}
+.talk h2{font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.035em;line-height:1}
+.contact{display:grid;gap:8px}
+.ccard{background:var(--card);border:1px solid var(--line2);padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ccard div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ccard small{color:var(--lime);font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.ccard a{color:var(--white);font-weight:600;font-size:1.08rem;overflow-wrap:anywhere;text-decoration:none}
+.ccard a:hover{color:var(--lime)}
+.copy{font:600 .66rem/1 var(--f);letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--line2);background:transparent;color:var(--white);cursor:pointer}
+.copy:hover{border-color:var(--lime);color:var(--lime)}
+@media (max-width:900px){.talk .wrap{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:36px;font-size:.82rem;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+
+/* shared additions for the alternative versions */
+.ledger{background:var(--card);border:1px solid var(--line2);min-width:0}
+.ledger .lh{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.ledger .lr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:13px 20px;border-bottom:1px solid var(--line);font-size:.95rem;align-items:baseline}
+.ledger .lr span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.ledger .lr.hd span{font-size:.64rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.ledger .lr.hd span:last-child{color:var(--lime)}
+.ledger .lr span:last-child{color:var(--white)}
+.ledger .no{color:var(--mute)}
+.ledger .tot{background:var(--lime);color:var(--ink);border-bottom:0}
+.ledger .tot span,.ledger .tot span:last-child{color:var(--ink);font-weight:600}
+.ledger .foot{padding:12px 20px;font-size:.8rem;color:var(--mute)}
+.ledger .lr.st{display:flex;flex-direction:column;align-items:stretch;gap:2px}
+.ledger .lr.st span:first-child{color:var(--white)}
+.ledger .lr.st span:not(:first-child){text-align:left}
+@media (max-width:520px){.ledger .lr{font-size:.85rem;padding:12px 14px}.ledger .lh{padding:12px 14px}}
+.month{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.month div{background:var(--card);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.month b{color:var(--lime);font-size:clamp(2.4rem,5vw,3.4rem);font-weight:200;line-height:.9;letter-spacing:-.03em}
+.month span{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--white)}
+.month p{color:var(--soft);font-size:.9rem}
+@media (max-width:900px){.month{grid-template-columns:1fr 1fr}}
+.cases{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.case{background:var(--card);border:1px solid var(--line);padding:30px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.case .tag{color:var(--lime);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.case h3{font-size:1.5rem}
+.case .ctx{color:var(--soft);font-size:.95rem}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.kpis div{padding:16px 0 4px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpis b{color:var(--lime);font-size:clamp(1.8rem,3.2vw,2.4rem);font-weight:600;line-height:1}
+.kpis span{font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+@media (max-width:800px){.cases{grid-template-columns:1fr}}
+.cover{background:var(--card);border:1px solid var(--line2);padding:24px;min-width:0}
+.cover .lbl{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);display:block;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 .7rem/1 var(--f);letter-spacing:.14em;text-transform:uppercase;padding:11px 14px;border:1px solid var(--line2);background:transparent;color:var(--white);cursor:pointer}
+.seg button:hover{border-color:var(--white)}
+.seg button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.read{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.read div{padding:18px 0 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.read b{color:var(--lime);font-size:clamp(2rem,4vw,3rem);font-weight:200;line-height:.9}
+.read span{font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.cover .note{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem;color:var(--soft)}
+.cover .note b{color:var(--white);font-weight:600}
+.sats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sats div{background:var(--card);border:1px solid var(--line2);padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sats div.res{border-style:dashed}
+.sats .lbl{color:var(--lime);font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.sats ul{list-style:none;display:grid;gap:4px;font-size:.92rem}
+@media (max-width:900px){.sats{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.sats{grid-template-columns:1fr}}
+.risk-strip{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.risk-strip li{padding:22px 20px 22px 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.risk-strip li+li{padding-left:20px;border-left:1px solid var(--line)}
+.risk-strip b{color:var(--white);font-size:1rem}
+.risk-strip span{color:var(--soft);font-size:.9rem}
+@media (max-width:900px){.risk-strip{grid-template-columns:1fr 1fr}.risk-strip li:nth-child(3){padding-left:0;border-left:0}.risk-strip li:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:520px){.risk-strip{grid-template-columns:1fr}.risk-strip li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top"><i></i>B2B Acquisition</a>
+    <ul class="chapnav">
+      <li><a href="#proof"><b>01</b>Proof</a></li>
+      <li><a href="#sats"><b>02</b>How</a></li>
+      <li><a href="#steps"><b>03</b>Steps</a></li>
+      <li><a href="#who"><b>04</b>Who</a></li>
+    </ul>
+    <a class="btn" href="mailto:hallo@b2b-acquisition-engine.com?subject=B2B%20Acquisition%20-%20new%20market%20call">Talk markets</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="chip">For manufacturers, brands and tech companies</span>
+          <h1>Open your next market in 5 weeks. <span class="g">No office, no hire, no local distributor.</span></h1>
+          <div class="sub">
+            <p>We map every potential customer or partner in the countries you pick and start the conversations in their language.</p>
+            <p>You get qualified meetings. We do the rest.</p>
+          </div>
+          <div class="cta">
+            <a class="btn" href="mailto:hallo@b2b-acquisition-engine.com?subject=B2B%20Acquisition%20-%20new%20market%20call">Pick your market</a>
+            <a class="btn ghost" href="#proof">See it done</a>
+          </div>
+        </div>
+
+        <div class="cover" aria-label="Choose a coverage">
+          <span class="lbl">Where do you want new business?</span>
+          <div class="seg" role="group" aria-label="Coverage">
+            <button type="button" id="cv-single" data-k="single" aria-pressed="false">Single market</button>
+            <button type="button" id="cv-dach" data-k="dach" aria-pressed="true">DACH</button>
+            <button type="button" id="cv-cee" data-k="cee" aria-pressed="false">CEE</button>
+            <button type="button" id="cv-eu" data-k="eu" aria-pressed="false">EU</button>
+            <button type="button" id="cv-usme" data-k="usme" aria-pressed="false">US + ME</button>
+          </div>
+          <div class="read">
+            <div><b id="r-a">3</b><span id="r-al">Countries</span></div>
+            <div><b id="r-b">100M+</b><span id="r-bl">People</span></div>
+            <div><b id="r-c">1</b><span id="r-cl">Language</span></div>
+          </div>
+          <p class="note"><b>Same in every combination:</b> 3 to 4 channels × 4 weeks × 12 rounds. Segment, company size and buyer persona set with you.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>2 → 7</b><span>Markets, Edimo</span></div>
+        <div class="stat"><b>27</b><span>Markets at once</span></div>
+        <div class="stat"><b>8</b><span>Languages</span></div>
+        <div class="stat"><b>13</b><span>Markets led at Subway</span></div>
+      </div>
+    </div>
+    <div class="proven">
+      <div class="wrap">
+        <small>Multi-market experience</small>
+        <span>CEE</span><span>DACH</span><span>EU 27</span><span>Subway</span><span>Yoplait</span><span>VW</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="chapter" id="proof">
+    <div class="wrap">
+      <div class="ch-in">
+        <span class="num">01</span>
+        <div><h2>Done before, in more markets than most teams ever try</h2><p>Two cases</p></div>
+      </div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="cases">
+        <article class="case">
+          <span class="tag">Client under NDA · European PV wholesale</span>
+          <h3>27 EU markets, 8 languages, in 4 months</h3>
+          <p class="ctx">Revenue doubled in 12 months. Six lead-gen destinations running in parallel.</p>
+          <div class="kpis">
+            <div><b>2×</b><span>Revenue</span></div>
+            <div><b>27</b><span>Markets</span></div>
+            <div><b>7</b><span>Warm B2B leads weekly</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <span class="tag">Edimo · green energy · CEE &amp; DACH</span>
+          <h3>From 2 markets to 7</h3>
+          <p class="ctx">Business units grew from 6 to 14. Year two added 3× more profit on top.</p>
+          <div class="kpis">
+            <div><b>9×</b><span>Profit, year one</span></div>
+            <div><b>+600%</b><span>POAS</span></div>
+            <div><b>6 → 14</b><span>Business units</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="chapter" id="sats">
+    <div class="wrap">
+      <div class="ch-in">
+        <span class="num">02</span>
+        <div><h2>Three satellite brands around yours</h2><p>Volume in a new market, zero risk to your main brand</p></div>
+      </div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="sats">
+        <div><span class="lbl">Satellite 01</span><ul><li>Own website</li><li>4 email personas</li><li>2 LinkedIn personas</li><li>1 business WhatsApp</li></ul></div>
+        <div><span class="lbl">Satellite 02</span><ul><li>Own website</li><li>4 email personas</li><li>2 LinkedIn personas</li><li>1 business WhatsApp</li></ul></div>
+        <div><span class="lbl">Satellite 03</span><ul><li>Own website</li><li>4 email personas</li><li>2 LinkedIn personas</li><li>1 business WhatsApp</li></ul></div>
+        <div class="res"><span class="lbl">Reserve</span><ul><li>Held back, ready</li><li>Switched on if a satellite needs a rest</li></ul></div>
+      </div>
+      <div class="reach" style="margin-top:56px">
+        <p class="pull" style="margin-top:0">12 mailboxes and 6 LinkedIn profiles reaching one market. Your own domain never sends a cold message.</p>
+        <div class="grids">
+          <div>
+            <div class="row"><span>Your market today</span><span>Known accounts only</span></div>
+            <div class="sqg" id="sq-a" aria-hidden="true"></div>
+          </div>
+          <div>
+            <div class="row"><span>After 12 rounds</span><span>Every company in the segment</span></div>
+            <div class="sqg" id="sq-b" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="chapter" id="steps">
+    <div class="wrap">
+      <div class="ch-in">
+        <span class="num">03</span>
+        <div><h2>Four steps. No lock-in.</h2><p>From first call to running engine</p></div>
+      </div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <ol class="guar">
+        <li><b>01</b><h3>Diagnostics</h3><p>Deal size, target market, margins. A straight answer before anything is built.</p></li>
+        <li><b>02</b><h3>Build and launch</h3><p>Satellite brands, data, sequences and first rounds.</p></li>
+        <li><b>03</b><h3>Managed growth</h3><p>Run every month. Numbers reported every month.</p></li>
+        <li><b>04</b><h3>Success fee</h3><p>By agreement. Paid only when the engine books qualified meetings.</p></li>
+      </ol>
+      <ul class="risk-strip" style="margin-top:48px">
+        <li><b>Milestones</b><span>A missed one stops payment.</span></li>
+        <li><b>30-day notice</b><span>No lock-in, no penalties.</span></li>
+        <li><b>You own it</b><span>Domains, data and playbook.</span></li>
+        <li><b>Handover</b><span>Team trained, process documented.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="chapter" id="who">
+    <div class="wrap">
+      <div class="ch-in">
+        <span class="num">04</span>
+        <div><h2>Milan Obetko</h2><p>Built growth across CEE, DACH and the EU</p></div>
+      </div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap people">
+      <div class="who">
+        <p class="lead" style="margin-top:0">Twenty years selling to businesses in many countries at once: franchise owners, enterprise clients, installers and distributors.</p>
+        <div class="track">
+          <div><span>2025–26</span><span>Head of Growth, PV wholesale. 27 EU markets.</span></div>
+          <div><span>2024–25</span><span>Edimo. CEE &amp; DACH, 2 to 7 markets.</span></div>
+          <div><span>2019–22</span><span>Subway, Marketing Director CEE. 13 markets.</span></div>
+        </div>
+        <a class="btn ghost" href="https://www.linkedin.com/in/milanobetko" target="_blank" rel="noopener" style="align-self:flex-start">25 references on LinkedIn</a>
+      </div>
+      <div class="quotes">
+        <blockquote><p>"Success story and company turnaround. An exceptional asset for the company."</p><cite>Honza Hanuš, CEO, Yoplait CEE</cite></blockquote>
+        <blockquote><p>"Excellent work. Most appreciated and well done in such a short timeframe."</p><cite>Justin Goes, CEO, Subway Europe</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="talk" id="talk">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">30-minute call. No commitment.</span>
+        <h2>Which market is next? <span class="g">Let's size it.</span></h2>
+        <p class="lead">Name the countries and the customers you want. On the call you get a rough count of decision makers there and a straight answer on whether it's worth it.</p>
+        <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap">
+          <a class="btn" href="mailto:hallo@b2b-acquisition-engine.com?subject=B2B%20Acquisition%20-%20new%20market%20call">Talk markets</a>
+        </div>
+        <p style="margin-top:16px;color:var(--soft);font-size:.92rem">Or reply to my email with the country you have in mind.</p>
+      </div>
+      <div class="contact">
+        <div class="ccard"><div><small>E-mail</small><a href="mailto:hallo@b2b-acquisition-engine.com">hallo@b2b-acquisition-engine.com</a></div><button class="copy" type="button" data-copy="hallo@b2b-acquisition-engine.com">Copy</button></div>
+        <div class="ccard"><div><small>Phone</small><a href="tel:+421911719998">+421 911 719 998</a></div><button class="copy" type="button" data-copy="+421911719998">Copy</button></div>
+        <div class="ccard"><div><small>Full details</small><a href="https://b2b-acquisition-engine.com/" target="_blank" rel="noopener">b2b-acquisition-engine.com</a></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>B2B Acquisition Engine, a brand of Grow &amp; Prosper (M&amp;O s. r. o.), Na varte 2/e, 831 01 Bratislava. ID 56 489 323.</span>
+    <span>No advertising or profiling cookies.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function fill(id,lit){var el=document.getElementById(id);if(!el)return;var h="";for(var i=0;i<64;i++){h+='<i'+(lit(i)?' class="on"':'')+'></i>';}el.innerHTML=h;}
+  var few=[9,26,47];fill("sq-a",function(i){return few.indexOf(i)>-1});fill("sq-b",function(){return true});
+  var D={single:["1","Country","1","Language","12","Rounds"],dach:["3","Countries","100M+","People","1","Language"],cee:["8–10","Countries","8+","Languages","12","Rounds"],eu:["27","Countries","24","Languages","12","Rounds"],usme:["2","Regions","EN","+ local","12","Rounds"]};
+  var bs=document.querySelectorAll(".seg button");
+  function set(k){var d=D[k];["a","al","b","bl","c","cl"].forEach(function(x,i){document.getElementById("r-"+x).textContent=d[i]});bs.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-k")===k?"true":"false")});}
+  bs.forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-k"))})});
+  set("dach");
+  document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",function(){var t=b.getAttribute("data-copy");var done=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1600)};try{navigator.clipboard.writeText(t).then(done,function(){sel(b)})}catch(e){sel(b)}})});
+  function sel(b){var a=b.parentNode.querySelector("a");if(!a)return;var r=document.createRange();r.selectNodeContents(a);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}
+})();
+</script>
+</body>
+</html>

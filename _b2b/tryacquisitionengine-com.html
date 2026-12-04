@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>B2B Acquisition Engine</title>
+<meta name="description" content="The email you received was sent by an acquisition engine. We build and run one for your company: whole target market, decision makers, email, LinkedIn and WhatsApp. You approve, we handle the other 95%.">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: same visual system as b2b-acquisition-engine.com (near-black, lime, Jost, square corners, chapter numbers).
+   Cold-traffic version: the hero is a teardown of the email the visitor just read; chapters answer one objection each. Deliberately dark only, like the main site. */
+:root{
+  --bg:#0A0A0B; --bg2:#0E0E10; --card:#111113;
+  --line:rgba(255,255,255,.14); --line2:rgba(255,255,255,.26);
+  --lime:#C9E265; --lime-h:#DBEC9B; --ink:#0A0A0B;
+  --white:#FFFFFF; --text:#E6E6E6; --soft:#CFCFCF; --mute:#9A9A9A;
+  --f:"Jost",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --max:1240px; --bar:64px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 12px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--text);font-family:var(--f);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{color:var(--white);font-weight:600;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+p{max-width:64ch}
+.wrap{max-width:calc(var(--max) + 2*clamp(20px,5vw,64px));margin:0 auto;padding-left:max(clamp(16px,5vw,64px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5vw,64px),env(safe-area-inset-right,0px))}
+.eyebrow{display:block;color:var(--lime);font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:22px}
+.g{color:var(--lime)}
+h2{font-size:clamp(2rem,4.4vw,3.4rem)}
+.lead{color:var(--text);font-size:clamp(1.05rem,1.6vw,1.25rem);margin-top:22px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--lime);color:var(--ink);font-weight:600;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:14px 26px;border:2px solid var(--lime);cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--lime-h);border-color:var(--lime-h)}
+.btn.ghost{background:transparent;color:var(--white);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--white)}
+section{padding-block:110px}
+
+/* bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(10,10,11,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);font-weight:600;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.mark i{width:12px;height:12px;background:var(--lime);display:block}
+.chapnav{display:flex;gap:4px;list-style:none}
+.chapnav a{display:block;text-decoration:none;color:var(--soft);font-size:.78rem;font-weight:500;letter-spacing:.06em;padding:8px 12px}
+.chapnav a b{color:var(--lime);font-weight:600;margin-right:6px}
+.chapnav a:hover{color:var(--white)}
+.bar .btn{min-height:40px;padding:10px 18px;font-size:.72rem}
+@media (max-width:980px){.chapnav{display:none}}
+@media (max-width:480px){.mark{font-size:.66rem;letter-spacing:.1em}.bar .btn{padding:9px 12px;font-size:.64rem;letter-spacing:.1em}}
+
+/* hero */
+.hero{padding:72px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 70% 30%,#000 30%,transparent 75%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.chip{display:inline-block;border:1px solid var(--line2);padding:10px 16px;color:var(--lime);font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.hero h1{margin-top:28px;font-size:clamp(2.5rem,5.4vw,4.6rem);letter-spacing:-.04em;line-height:1}
+.hero .sub{margin-top:28px;display:grid;gap:6px}
+.hero .sub p{font-size:clamp(1.05rem,1.6vw,1.25rem)}
+.hero .cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+
+/* annotated email */
+.mail{position:relative;min-width:0}
+.mail-card{background:var(--card);border:1px solid var(--line2)}
+.mail-head{padding:16px 20px;border-bottom:1px solid var(--line);display:grid;gap:6px;font-size:.9rem}
+.mail-head .row{display:flex;gap:12px;min-width:0}
+.mail-head .row b{width:62px;flex:none;color:var(--mute);font-weight:500;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;padding-top:.3em}
+.mail-head .row span{min-width:0;overflow-wrap:anywhere;color:var(--white)}
+.mail-body{padding:20px 20px 24px;display:grid;gap:12px;font-size:1rem}
+.mail-body .sig{color:var(--soft);font-size:.92rem}
+.n{display:inline-grid;place-items:center;width:20px;height:20px;background:var(--lime);color:var(--ink);font-size:.7rem;font-weight:700;vertical-align:2px;margin-left:6px}
+.notes{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:18px}
+.notes li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--line);font-size:.9rem;color:var(--soft);line-height:1.4}
+.notes li b{color:var(--lime);font-weight:600}
+@media (max-width:560px){.notes{grid-template-columns:1fr}}
+
+/* stats */
+.stats{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 34px;display:flex;align-items:baseline;gap:20px 44px;flex-wrap:wrap;position:relative}
+.stat{display:flex;align-items:baseline;gap:10px}
+.stat b{color:var(--lime);font-size:clamp(2.2rem,4vw,3rem);font-weight:600;line-height:1}
+.stat > span{color:var(--soft);font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.proven{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.proven .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.proven small{color:var(--soft);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.proven span{color:var(--white);font-size:.95rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+
+/* chapter divider */
+.chapter{padding:84px 0 0}
+.chapter .ch-in{display:grid;grid-template-columns:auto 1fr;gap:12px 40px;align-items:end;border-top:1px solid var(--line2);padding-top:36px}
+.chapter .num{font-size:clamp(5rem,12vw,10rem);font-weight:200;line-height:.8;letter-spacing:-.04em;color:var(--lime)}
+.chapter h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.chapter p{color:var(--soft);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-top:12px}
+@media (max-width:620px){.chapter .ch-in{grid-template-columns:1fr}.chapter .num{font-size:4.6rem}}
+.chapter + section{padding-top:56px}
+
+/* reach */
+.reach{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.steps{list-style:none;display:grid}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:22px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps b{color:var(--lime);font-size:1.6rem;font-weight:600;line-height:1}
+.steps h3{font-size:1.12rem;margin-bottom:6px}
+.steps p{font-size:1rem}
+.grids{display:grid;gap:26px}
+.grids .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--white)}
+.grids .row span:last-child{letter-spacing:0;text-transform:none;font-weight:400;color:var(--soft);font-size:.85rem;text-align:right}
+.sqg{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px}
+.sqg i{aspect-ratio:1;border:1px solid rgba(255,255,255,.22);display:block}
+.sqg i.on{background:var(--lime);border-color:var(--lime)}
+.pull{margin-top:72px;font-size:clamp(1.5rem,3vw,2.4rem);font-weight:600;line-height:1.2;color:var(--white);max-width:26ch;letter-spacing:-.02em}
+@media (max-width:980px){.reach{grid-template-columns:1fr;gap:40px}}
+@media (max-width:620px){.sqg{gap:3px}}
+
+/* split */
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
+.panel{background:var(--card);border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel .big{font-size:clamp(4rem,8vw,6rem);font-weight:200;line-height:.85;letter-spacing:-.04em;color:var(--lime)}
+.panel.you .big{color:var(--white)}
+.panel h3{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+.panel ul{list-style:none;display:grid;gap:0}
+.panel li{padding:10px 0;border-top:1px solid var(--line);font-size:1rem}
+.panel .small{color:var(--soft);font-size:.9rem}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.timeline{margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.timeline>div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--lime);padding:22px 24px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.timeline .when{color:var(--lime);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.timeline h3{font-size:1.15rem}
+.timeline p{color:var(--soft);font-size:.95rem}
+@media (max-width:860px){.timeline{grid-template-columns:1fr}}
+.callout{border-left:3px solid var(--lime);padding:4px 0 4px 18px;margin-top:40px}
+.callout b{display:block;color:var(--white);font-size:1.05rem;font-weight:600}
+.callout span{color:var(--soft);font-size:.92rem}
+
+/* cost */
+.cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.cost .panel .price{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;color:var(--white);letter-spacing:-.02em;line-height:1.05}
+.cost .panel.us{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.cost .panel.us h3,.cost .panel.us .price{color:var(--ink)}
+.cost .panel.us li{border-color:rgba(10,10,11,.2)}
+.fine{font-size:.88rem;color:var(--soft);margin-top:18px}
+@media (max-width:700px){.cost{grid-template-columns:1fr}}
+
+/* guarantees */
+.guar{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.guar li{background:var(--card);border:1px solid var(--line);padding:26px 24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.guar b{color:var(--lime);font-size:1.6rem;font-weight:600;line-height:1}
+.guar h3{font-size:1.12rem}
+.guar p{color:var(--soft);font-size:.95rem}
+@media (max-width:980px){.guar{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.guar{grid-template-columns:1fr}}
+
+/* people */
+.people{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:start}
+.who{display:flex;flex-direction:column;gap:18px;min-width:0}
+.track{border-top:1px solid var(--line)}
+.track div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.track div span:first-child{color:var(--lime);font-weight:600;font-variant-numeric:tabular-nums}
+.quotes{display:grid;gap:8px}
+blockquote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--lime);padding:22px 24px;display:grid;gap:10px}
+blockquote p{color:var(--white);font-size:1.15rem;font-weight:500;line-height:1.4}
+blockquote cite{font-style:normal;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+@media (max-width:900px){.people{grid-template-columns:1fr}}
+
+/* talk */
+.talk{border-top:3px solid var(--lime)}
+.talk .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center}
+.talk h2{font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.035em;line-height:1}
+.contact{display:grid;gap:8px}
+.ccard{background:var(--card);border:1px solid var(--line2);padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ccard div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ccard small{color:var(--lime);font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.ccard a{color:var(--white);font-weight:600;font-size:1.08rem;overflow-wrap:anywhere;text-decoration:none}
+.ccard a:hover{color:var(--lime)}
+.copy{font:600 .66rem/1 var(--f);letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--line2);background:transparent;color:var(--white);cursor:pointer}
+.copy:hover{border-color:var(--lime);color:var(--lime)}
+@media (max-width:900px){.talk .wrap{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:36px;font-size:.82rem;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top"><i></i>B2B Acquisition Engine</a>
+    <ul class="chapnav">
+      <li><a href="#engine"><b>01</b>The engine</a></li>
+      <li><a href="#cost"><b>02</b>Cost</a></li>
+      <li><a href="#risk"><b>03</b>Risk</a></li>
+      <li><a href="#who"><b>04</b>Who</a></li>
+    </ul>
+    <a class="btn" href="mailto:hallo@b2b-acquisition-engine.com?subject=B2B%20Acquisition%20Engine%20-%2030-minute%20call">Book the call</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="chip">For companies where one deal is worth it</span>
+          <h1>The email that brought you here was sent by an <span class="g">acquisition engine.</span></h1>
+          <div class="sub">
+            <p>We build and run one for your company.</p>
+            <p>Your entire target market, the real decision makers, email, LinkedIn and WhatsApp.</p>
+            <p class="g">You approve. We handle the other 95%.</p>
+          </div>
+          <div class="cta">
+            <a class="btn" href="mailto:hallo@b2b-acquisition-engine.com?subject=B2B%20Acquisition%20Engine%20-%2030-minute%20call">Book the call</a>
+            <a class="btn ghost" href="#engine">How it works</a>
+          </div>
+        </div>
+
+        <figure class="mail" aria-label="Teardown of a cold email sent by the engine">
+          <div class="mail-card">
+            <div class="mail-head">
+              <div class="row"><b>From</b><span>Milan Obetko &lt;milan@b2bengine.eu&gt;<span class="n">1</span></span></div>
+              <div class="row"><b>To</b><span>Jana Novak, Head of Sales<span class="n">2</span></span></div>
+              <div class="row"><b>Subject</b><span>New distributors in DACH, Q1</span></div>
+            </div>
+            <div class="mail-body">
+              <p>Hi Jana, your line sells in 4 markets today. There are 1,140 wholesalers in Germany and Austria that match your current partners.<span class="n">3</span></p>
+              <p>Worth a 30-minute look at who they are?</p>
+              <p class="sig">Milan<br>Round 1 of 12<span class="n">4</span></p>
+            </div>
+          </div>
+          <ol class="notes">
+            <li><b>01</b>Sent from a satellite domain. Your main brand and inbox stay untouched.</li>
+            <li><b>02</b>A named decision maker, found and verified. Never info@.</li>
+            <li><b>03</b>Built from a mapped market, not a bought database.</li>
+            <li><b>04</b>No reply? The next round comes on LinkedIn or WhatsApp.</li>
+          </ol>
+        </figure>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>9×</b><span>Profit in 12 months</span></div>
+        <div class="stat"><b>+600%</b><span>POAS</span></div>
+        <div class="stat"><b>27</b><span>Markets, 8 languages</span></div>
+        <div class="stat"><b>7</b><span>Warm B2B leads weekly</span></div>
+      </div>
+    </div>
+    <div class="proven">
+      <div class="wrap">
+        <small>20 years with</small>
+        <span>Subway</span><span>Yoplait</span><span>VW</span><span>P&amp;G</span><span>Tesco</span><span>Coca-Cola</span><span>Shell</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="chapter" id="engine">
+    <div class="wrap">
+      <div class="ch-in">
+        <span class="num">01</span>
+        <div><h2>The engine</h2><p>We reach your entire target market</p></div>
+      </div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="reach">
+        <ol class="steps">
+          <li><b>01</b><div><h3>Map the market</h3><p>Companies, sizes, countries. Lists built and enriched from scratch. We don't buy a database.</p></div></li>
+          <li><b>02</b><div><h3>Find the decision maker</h3><p>The person who signs, by name and role. Not a generic info@ address.</p></div></li>
+          <li><b>03</b><div><h3>Go through the whole list. Then again.</h3><p>3 to 4 channels, 12 rounds. No reply means a different message on the next channel.</p></div></li>
+        </ol>
+        <div class="grids">
+          <div>
+            <div class="row"><span>Today</span><span>Whoever happens to respond</span></div>
+            <div class="sqg" id="sq-a" aria-hidden="true"></div>
+          </div>
+          <div>
+            <div class="row"><span>With the engine</span><span>Everyone who belongs in the segment</span></div>
+            <div class="sqg" id="sq-b" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <p class="pull">No additional media budget. No paid Meta or Google campaigns needed.</p>
+
+      <div style="margin-top:72px" class="split">
+        <div class="panel">
+          <span class="big">95%</span>
+          <h3>We handle</h3>
+          <ul>
+            <li>Who we target and why</li>
+            <li>Contact database, sourced and verified</li>
+            <li>Domains, mailboxes and technical setup</li>
+            <li>Copy and sending on email, LinkedIn, WhatsApp, Messenger</li>
+            <li>Replies, follow-ups and meeting handoff</li>
+          </ul>
+        </div>
+        <div class="panel you">
+          <span class="big">5%</span>
+          <h3>Your side</h3>
+          <ul>
+            <li>Approve the plan</li>
+            <li>Attend the meetings</li>
+            <li>Close the deals</li>
+          </ul>
+          <p class="small">Max 4 hours a month, across four calls.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div><span class="when">2 to 10 days</span><h3>Tech and contacts</h3><p>Domains and mailboxes set up. Contacts keep being added.</p></div>
+        <div><span class="when">3 to 5 weeks</span><h3>Ramp-up and launch</h3><p>Mailboxes warmed, sequences approved, first rounds go out.</p></div>
+        <div><span class="when">Ongoing</span><h3>Running and scaling</h3><p>Booked meetings and numbers reported every month.</p></div>
+      </div>
+      <div class="callout"><b>You're not experimenting.</b><span>You're repeating what already worked.</span></div>
+    </div>
+  </section>
+
+  <div class="chapter" id="cost">
+    <div class="wrap">
+      <div class="ch-in">
+        <span class="num">02</span>
+        <div><h2>One closed deal can pay for the whole engine</h2><p>What it costs</p></div>
+      </div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="cost">
+        <div class="panel">
+          <h3>Hire a salesperson</h3>
+          <span class="price">€45,000 to €70,000</span>
+          <ul>
+            <li>A year, fully loaded</li>
+            <li>Tools and data on top</li>
+            <li>Contacts leave when they leave</li>
+          </ul>
+        </div>
+        <div class="panel us">
+          <h3>This engine</h3>
+          <span class="price">Live in 3 to 5 weeks</span>
+          <ul>
+            <li>Then run for you every month</li>
+            <li>Success-based fee, by agreement</li>
+            <li>30-day notice, no lock-in</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">Tool licences and WhatsApp are billed separately, at cost.</p>
+    </div>
+  </section>
+
+  <div class="chapter" id="risk">
+    <div class="wrap">
+      <div class="ch-in">
+        <span class="num">03</span>
+        <div><h2>You can't lose. What we build stays yours.</h2><p>When something isn't working, I'll tell you before you ask</p></div>
+      </div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <ol class="guar">
+        <li><b>01</b><h3>Phased milestones</h3><p>A missed milestone stops payment. You pay for delivered, working results.</p></li>
+        <li><b>02</b><h3>Leave anytime</h3><p>30-day notice. No lock-in, no penalties.</p></li>
+        <li><b>03</b><h3>You own everything</h3><p>Domains, data, sequences and playbook are yours from day one.</p></li>
+        <li><b>04</b><h3>Handed over properly</h3><p>Your team is trained and every process is documented.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="chapter" id="who">
+    <div class="wrap">
+      <div class="ch-in">
+        <span class="num">04</span>
+        <div><h2>Milan Obetko</h2><p>Growth catalyst for CEOs and founders</p></div>
+      </div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap people">
+      <div class="who">
+        <p class="lead" style="margin-top:0">Twenty years selling to businesses: franchise owners, enterprise clients, installers and distributors. 3× international marketing lead and CMO, ex agency strategy director.</p>
+        <div class="track">
+          <div><span>2025–26</span><span>Head of Growth, European PV wholesale. 2× revenue in 12 months, 27 EU markets.</span></div>
+          <div><span>2024–25</span><span>Growth Director CEE &amp; DACH, Edimo. 2 to 7 markets, 9× profit in year one.</span></div>
+          <div><span>2019–22</span><span>Marketing Director CEE, Subway. 13 markets.</span></div>
+          <div><span>2010–15</span><span>Strategy Director, MediaCom / WPP. P&amp;G, Tesco, Coca-Cola, Shell.</span></div>
+        </div>
+        <a class="btn ghost" href="https://www.linkedin.com/in/milanobetko" target="_blank" rel="noopener" style="align-self:flex-start">25 references on LinkedIn</a>
+      </div>
+      <div class="quotes">
+        <blockquote><p>"Key architect of our communication system. We are now selling better than ever before."</p><cite>Marek Chovanec, Marketing Manager, VW Slovakia</cite></blockquote>
+        <blockquote><p>"Success story and company turnaround. An exceptional asset for the company."</p><cite>Honza Hanuš, CEO, Yoplait CEE</cite></blockquote>
+        <blockquote><p>"Excellent work. Most appreciated and well done in such a short timeframe."</p><cite>Justin Goes, CEO, Subway Europe</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="talk" id="talk">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">30-minute call. No commitment.</span>
+        <h2>Thousands of potential B2B partners don't know you yet. <span class="g">Let's change that.</span></h2>
+        <p class="lead">Tell me your deal size and ideal customer. You get a straight answer on whether the engine works for your market.</p>
+        <div class="hero cta" style="padding:0;margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;overflow:visible">
+          <a class="btn" href="mailto:hallo@b2b-acquisition-engine.com?subject=B2B%20Acquisition%20Engine%20-%2030-minute%20call">Book the call</a>
+        </div>
+        <p style="margin-top:16px;color:var(--soft);font-size:.92rem">Or simply reply to the email you received.</p>
+      </div>
+      <div class="contact">
+        <div class="ccard"><div><small>E-mail</small><a href="mailto:hallo@b2b-acquisition-engine.com">hallo@b2b-acquisition-engine.com</a></div><button class="copy" type="button" data-copy="hallo@b2b-acquisition-engine.com">Copy</button></div>
+        <div class="ccard"><div><small>Phone</small><a href="tel:+421911719998">+421 911 719 998</a></div><button class="copy" type="button" data-copy="+421911719998">Copy</button></div>
+        <div class="ccard"><div><small>Full details</small><a href="https://b2b-acquisition-engine.com/" target="_blank" rel="noopener">b2b-acquisition-engine.com</a></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>B2B Acquisition Engine, a brand of Grow &amp; Prosper (M&amp;O s. r. o.), Na varte 2/e, 831 01 Bratislava. ID 56 489 323.</span>
+    <span>No advertising or profiling cookies.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function fill(id,lit){var el=document.getElementById(id);if(!el)return;var h="";for(var i=0;i<64;i++){h+='<i'+(lit(i)?' class="on"':'')+'></i>';}el.innerHTML=h;}
+  var few=[5,22,41,58];
+  fill("sq-a",function(i){return few.indexOf(i)>-1});
+  fill("sq-b",function(){return true});
+  document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",function(){var t=b.getAttribute("data-copy");var done=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1600)};try{navigator.clipboard.writeText(t).then(done,function(){sel(b)})}catch(e){sel(b)}})});
+  function sel(b){var a=b.parentNode.querySelector("a");if(!a)return;var r=document.createRange();r.selectNodeContents(a);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}
+})();
+</script>
+</body>
+</html>
