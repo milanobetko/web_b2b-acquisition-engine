@@ -512,8 +512,8 @@ details,.ref,.facts div{border-radius:10px}
 <script>
 (function(){
   var host = location.hostname;
-  var netlify = /(^|\.)ela-(kurzy|academy|vzdelavanie)\.sk$/.test(host) || /netlify\.app$/.test(host);
-  var live = netlify || /(^|\.)b2b-acquisition-engine\.com$/.test(host);
+  var netlify = /netlify\.app$/.test(host);
+  var live = netlify || /(^|\.)(b2b-acquisition-engine\.com|ela-(kurzy|academy|vzdelavanie)\.sk)$/.test(host) || /vercel\.app$/.test(host);
   if(!live) document.body.classList.add('preview');
 
   document.querySelectorAll('.scale').forEach(function(sc){
